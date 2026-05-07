@@ -24,17 +24,24 @@ const UI_TEXT = {
     view: "视图",
     timelineMode: "总览模式",
     graphMode: "图谱模式",
-    visualPanel: "数量模式",
+    visualPanel: "关系模式",
     back: "返回上一层",
-    timeAxis: "时间轴",
-    industryAxis: "行业轴",
+    timeAxis: "特征x时间轴",
+    industryAxis: "特征x行业轴",
+    featureAxis: "特征x特征轴",
     axisShare: "行业→特征",
     tagShare: "特征→行业",
+    bayesScatter: "散点图",
     axisShareLong: "行业→特征 P(特征|行业)",
     tagShareLong: "特征→行业 P(行业|特征)",
     less: "少",
     more: "多",
     industryProductFilter: "行业 / 产品筛选",
+    industryFilter: "行业筛选",
+    explanationPanel: "解释说明",
+    filterMode: "筛选",
+    noteMode: "说明",
+    noExplanation: "当前视图暂无说明",
     analysisPanel: "分析面板",
     collapse: "收起",
     expand: "展开",
@@ -63,6 +70,7 @@ const UI_TEXT = {
     noResult: "无结果",
     industry: "行业",
     product: "产品",
+    feature: "特征",
     issue: "刊期",
     ad: "广告",
     year: "年",
@@ -81,17 +89,24 @@ const UI_TEXT = {
     view: "View",
     timelineMode: "Overview Mode",
     graphMode: "Graph Mode",
-    visualPanel: "Count Mode",
+    visualPanel: "Relation Mode",
     back: "Back",
-    timeAxis: "Timeline",
-    industryAxis: "Industry Axis",
+    timeAxis: "Feature x Timeline Axis",
+    industryAxis: "Feature x Industry Axis",
+    featureAxis: "Feature x Feature Axis",
     axisShare: "Industry→Feature",
     tagShare: "Feature→Industry",
+    bayesScatter: "Scatter Plot",
     axisShareLong: "Industry→Feature P(feature|industry)",
     tagShareLong: "Feature→Industry P(industry|feature)",
     less: "Low",
     more: "High",
     industryProductFilter: "Industry / Product Filter",
+    industryFilter: "Industry Filter",
+    explanationPanel: "Notes",
+    filterMode: "Filter",
+    noteMode: "Notes",
+    noExplanation: "No notes for this view",
     analysisPanel: "Analysis",
     collapse: "Collapse",
     expand: "Expand",
@@ -120,6 +135,7 @@ const UI_TEXT = {
     noResult: "No Result",
     industry: "Industry",
     product: "Product",
+    feature: "Feature",
     issue: "Issue",
     ad: "Ad",
     year: "",
@@ -425,6 +441,111 @@ const FEATURE_DESCRIPTIONS = {
   Ea3: "文本包含明确的民族危机感与政治社会动员诉求（如详细论述“抵制漏卮”、“实业救国”等），仅附带“国货之光”等空泛口号的样本不予计入"
 };
 
+const VISUAL_EXPLANATIONS = {
+  time: {
+    zh: {
+      title: "时间轴",
+      paragraphs: [
+        "该视图以刊期时间为横轴、特征为纵轴，展示不同视觉与话语特征在各期《机联会刊》广告中的出现情况。每个单元格对应一个“刊期-特征”组合。",
+        "颜色深浅表示该组合下的广告数量：颜色越浅，说明该特征在该刊期中出现得越多；颜色越深，说明出现数量较少或没有出现。通过横向观察，可以比较同一特征在不同时间段中的变化；通过纵向观察，可以比较同一刊期中不同特征的分布。"
+      ]
+    },
+    en: {
+      title: "Timeline Axis",
+      paragraphs: [
+        "This view uses journal issues as the horizontal axis and visual/discursive features as the vertical axis. Each cell represents an issue-feature combination in the advertisements of China Machine Federation Journal.",
+        "Color intensity indicates the number of advertisements in each combination: lighter cells contain more advertisements, while darker cells contain fewer or none. Reading across a row shows how one feature changes over time; reading down a column compares feature distributions within the same issue."
+      ]
+    }
+  },
+  feature: {
+    zh: {
+      title: "特征与特征",
+      paragraphs: [
+        "为探究《机联会刊》广告中各视觉与话语特征之间的共现关系，本研究对27个特征进行了两两相关性分析。由于所有特征均为0/1二分变量，采用Phi系数（φ）衡量其相关强度。Phi系数本质上是将两个二分变量视为连续变量后计算的皮尔逊积矩相关系数，其计算公式为：",
+        "其中，表由两个特征X与Y的取值构成：a为X=1且Y=1的样本数，d为X=0且Y=0的样本数，b为X=1且Y=0的样本数，c为X=0且Y=1的样本数。",
+        "φ的取值范围为[-1,1]，正值表示两特征倾向于同时出现，负值表示倾向于互斥出现，绝对值越接近1则相关性越强。"
+      ],
+      formula: "phi"
+    },
+    en: {
+      title: "Feature to Feature",
+      paragraphs: [
+        "To examine co-occurrence among visual and discursive features in the advertisements, this analysis calculates pairwise correlations across the 27 binary features. Because each feature is coded as 0 or 1, the Phi coefficient (φ) is used to measure association strength. Phi is equivalent to a Pearson correlation calculated between two binary variables, using the following formula:",
+        "Here, the contingency table is defined by two features X and Y: a is the number of samples where X=1 and Y=1; d is the number where X=0 and Y=0; b is the number where X=1 and Y=0; and c is the number where X=0 and Y=1.",
+        "The range of φ is [-1, 1]. Positive values indicate that two features tend to appear together, negative values indicate mutual exclusion, and larger absolute values indicate stronger association."
+      ],
+      formula: "phi"
+    }
+  },
+  axisShare: {
+    zh: {
+      title: "行业→特征占比图",
+      paragraphs: [
+        "为考察《机联会刊》广告中各行业与特征之间的双向关系，本研究绘制行业→特征占比图（P(特征|行业)）与特征→行业占比图（P(行业|特征)）。两种热力图从不同视角揭示行业与特征之间的关联强度，具有互补性。",
+        "该类热力图回答的问题是：给定某个行业，其特征出现的概率是多少？即行业内特征的使用频率。其计算公式为：",
+        "其中，n_j,k表示行业j中特征k取值为1的广告数量，n_j表示行业j的广告总数。该比值反映了不同行业在广告设计中对不同特征的偏好程度。"
+      ],
+      formula: "industryFeature",
+      formulaAfter: 1
+    },
+    en: {
+      title: "Industry to Feature Share",
+      paragraphs: [
+        "To examine the two-way relationship between industries and features, this study uses both Industry to Feature (P(feature|industry)) and Feature to Industry (P(industry|feature)) heatmaps. The two views reveal association strength from complementary perspectives.",
+        "This heatmap asks: given an industry, how often does each feature appear? In other words, it shows the within-industry usage rate of each feature. It is calculated as:",
+        "Here, n_j,k is the number of advertisements in industry j where feature k is present, and n_j is the total number of advertisements in industry j. The ratio indicates how strongly different industries prefer different advertising features."
+      ],
+      formula: "industryFeature",
+      formulaAfter: 1
+    }
+  },
+  tagShare: {
+    zh: {
+      title: "特征→行业占比图",
+      paragraphs: [
+        "为考察《机联会刊》广告中各行业与特征之间的双向关系，本研究绘制行业→特征占比图（P(特征|行业)）与特征→行业占比图（P(行业|特征)）。两种热力图从不同视角揭示行业与特征之间的关联强度，具有互补性。",
+        "该类热力图回答的问题是：给定某个特征被使用，其属于各行业的概率是多少？即特征的行业归属分布。其计算公式为：",
+        "其中，n_j,k含义同上，n_k表示特征k取值为1的广告总数。该比值反映某一特征在多大程度上属于某个行业，受行业自身规模及其对特征偏好程度的共同影响。"
+      ],
+      formula: "featureIndustry",
+      formulaAfter: 1
+    },
+    en: {
+      title: "Feature to Industry Share",
+      paragraphs: [
+        "To examine the two-way relationship between industries and features, this study uses both Industry to Feature (P(feature|industry)) and Feature to Industry (P(industry|feature)) heatmaps. The two views reveal association strength from complementary perspectives.",
+        "This heatmap asks: given that a feature appears, how likely is it to belong to each industry? It shows the industry distribution of each feature. It is calculated as:",
+        "Here, n_j,k has the same meaning as above, and n_k is the total number of advertisements where feature k is present. The ratio indicates how much a feature belongs to a given industry, shaped by both industry scale and feature preference."
+      ],
+      formula: "featureIndustry",
+      formulaAfter: 1
+    }
+  },
+  bayesScatter: {
+    zh: {
+      title: "行业↔特征双向占比的贝叶斯关联分析",
+      paragraphs: [
+        "两种占比在数学上通过贝叶斯公式相联系：",
+        "其中，P(行业_j)=n_j/n为行业的先验概率，P(特征_k)=n_k/n为特征的总体出现概率。该公式表明，特征归属占比受行业内部偏好与行业规模共同影响。因此，在解读热力图时，不能仅凭P(特征|行业)的高低直接推断特征的行业归属，而应结合P(行业|特征)进行交叉验证。",
+        "散点图以P(特征|行业)为横轴、P(行业|特征)为纵轴，每个点代表一个“行业-特征”组合，并添加y=x参考线。位于参考线上方的点（Y>X）表明该特征相对专属于该行业；位于参考线下方的点（X>Y）则表明该行业偏爱此特征，但此特征也被其他行业广泛使用。"
+      ],
+      formula: "bayes",
+      formulaAfter: 0
+    },
+    en: {
+      title: "Bayesian Link Between Industry and Feature Shares",
+      paragraphs: [
+        "The two share measures are mathematically connected through Bayes' rule:",
+        "Here, P(industry_j)=n_j/n is the prior probability of the industry, and P(feature_k)=n_k/n is the overall occurrence probability of the feature. This means that feature attribution is shaped by both within-industry preference and industry scale. Therefore, P(feature|industry) alone should not be used to infer feature ownership; it should be cross-checked with P(industry|feature).",
+        "The scatter plot uses P(feature|industry) as the x-axis and P(industry|feature) as the y-axis. Each point represents an industry-feature pair, with a y=x reference line. Points above the line suggest that a feature is relatively specific to an industry, while points below the line suggest that an industry favors the feature but the feature is also widely used elsewhere."
+      ],
+      formula: "bayes",
+      formulaAfter: 0
+    }
+  }
+};
+
 const INDUSTRY_COLORS = {
   "纺织": "#C8B2DB",
   "橡胶": "#5299C7",
@@ -503,6 +624,7 @@ const state = {
   visualScale: 1,
   visualAxisMode: "time",
   visualMetricMode: "count",
+  sidebarPanelMode: "note",
   sidebarCollapsed: false,
   lang: localStorage.getItem("archiveMLang") === "en" ? "en" : "zh"
 };
@@ -527,6 +649,8 @@ const refs = {
   timelineContainer: document.getElementById("timelineContainer"),
   timelineAxisOverlay: document.getElementById("timelineAxisOverlay"),
   sidebarToggleBtn: document.getElementById("sidebarToggleBtn"),
+  sidebarPanelTitle: document.getElementById("sidebarPanelTitle"),
+  sidebarModeToggle: document.getElementById("sidebarModeToggle"),
   industryList: document.getElementById("industryList"),
   graphSvg: document.getElementById("graphSvg"),
   graphCrumb: document.getElementById("graphCrumb"),
@@ -640,6 +764,14 @@ function bindGlobalEvents() {
       renderAll();
     });
   }
+  if (refs.sidebarModeToggle) {
+    refs.sidebarModeToggle.addEventListener("click", (event) => {
+      const btn = event.target.closest(".sidebar-mode-btn");
+      if (!btn) return;
+      state.sidebarPanelMode = btn.dataset.sidebarMode === "note" ? "note" : "filter";
+      renderSidebar();
+    });
+  }
   refs.closeModalBtn.addEventListener("click", closeDetailModal);
   if (refs.detailBackBtn) {
     refs.detailBackBtn.addEventListener("click", () => {
@@ -730,8 +862,8 @@ function bindGlobalEvents() {
       state.visualAxisMode = nextAxis;
       state.visualMetricMode = state.visualAxisMode === "industry" ? "axisShare" : "count";
       state.visualExpandedTag = null;
-      state.visualScale = 1;
-      renderVisualPanel(getFilteredAds());
+      state.visualScale = state.visualAxisMode === "feature" ? 1.35 : 1;
+      renderAll();
     });
   }
 
@@ -741,7 +873,8 @@ function bindGlobalEvents() {
       if (!btn) return;
       if (state.visualAxisMode !== "industry") return;
       state.visualMetricMode = btn.dataset.metric || "count";
-      renderVisualPanel(getFilteredAds());
+      state.visualExpandedTag = null;
+      renderAll();
     });
   }
 }
@@ -817,8 +950,10 @@ function syncVisualAxisButtonText() {
   if (refs.visualAxisToggle) {
     const timeBtn = refs.visualAxisToggle.querySelector("[data-axis='time']");
     const industryBtn = refs.visualAxisToggle.querySelector("[data-axis='industry']");
+    const featureBtn = refs.visualAxisToggle.querySelector("[data-axis='feature']");
     if (timeBtn) timeBtn.textContent = t("timeAxis");
     if (industryBtn) industryBtn.textContent = t("industryAxis");
+    if (featureBtn) featureBtn.textContent = t("featureAxis");
   }
 }
 
@@ -1366,9 +1501,15 @@ function getTagGroupSummary(selectedLabels) {
 }
 
 function renderSidebar() {
+  syncSidebarPanelChrome();
+  if (state.mode === "visual" && state.sidebarPanelMode === "note") {
+    renderSidebarExplanation();
+    return;
+  }
   const filtered = getFilteredAds({ includePairs: false });
   const map = groupByIndustryProduct(filtered);
   refs.industryList.innerHTML = "";
+  const compactIndustryOnly = state.mode === "visual";
   const industries = Array.from(map.keys()).sort((a, b) => {
     const ac = sumCounts(map.get(a));
     const bc = sumCounts(map.get(b));
@@ -1380,7 +1521,7 @@ function renderSidebar() {
     const products = map.get(industry);
     const total = sumCounts(products);
     const industryPct = Math.round((total / Math.max(1, filtered.length)) * 100);
-    const isOpen = state.openIndustries.has(industry);
+    const isOpen = !compactIndustryOnly && state.openIndustries.has(industry);
     const isIndustrySelected = hasSelectedIndustry(industry);
     const block = document.createElement("div");
     block.className = "industry-block" + (isOpen ? " open" : "");
@@ -1401,31 +1542,132 @@ function renderSidebar() {
       toggleIndustrySelection(industry);
     });
 
-    const productEntries = Array.from(products.entries()).sort((a, b) => b[1] - a[1]);
-    const maxProductCount = Math.max(1, ...productEntries.map(([, count]) => count));
-    productEntries.forEach(([product, count]) => {
-      const key = industry + "|" + product;
-      const pct = Math.round((count / Math.max(1, total)) * 100);
-      const row = document.createElement("div");
-      row.className = "product-item" + (state.pairsSelected.has(key) ? " active" : "");
-      row.style.setProperty("--row-bar-w", ((count / maxProductCount) * 100).toFixed(3) + "%");
-      row.style.setProperty("--row-bar-color", industryColor);
-      row.innerHTML = "<div class=\"product-item-inner\"><span>" + escapeHtml(productLabel(product)) + "</span><span>" + count + " / " + pct + "%</span></div>";
-      row.addEventListener("click", () => {
-        if (state.pairsSelected.has(key)) state.pairsSelected.delete(key);
-        else state.pairsSelected.add(key);
-        state.analysisCollapsed = false;
-        renderSidebar();
-        renderAll();
+    if (!compactIndustryOnly) {
+      const productEntries = Array.from(products.entries()).sort((a, b) => b[1] - a[1]);
+      const maxProductCount = Math.max(1, ...productEntries.map(([, count]) => count));
+      productEntries.forEach(([product, count]) => {
+        const key = industry + "|" + product;
+        const pct = Math.round((count / Math.max(1, total)) * 100);
+        const row = document.createElement("div");
+        row.className = "product-item" + (state.pairsSelected.has(key) ? " active" : "");
+        row.style.setProperty("--row-bar-w", ((count / maxProductCount) * 100).toFixed(3) + "%");
+        row.style.setProperty("--row-bar-color", industryColor);
+        row.innerHTML = "<div class=\"product-item-inner\"><span>" + escapeHtml(productLabel(product)) + "</span><span>" + count + " / " + pct + "%</span></div>";
+        row.addEventListener("click", () => {
+          if (state.pairsSelected.has(key)) state.pairsSelected.delete(key);
+          else state.pairsSelected.add(key);
+          state.analysisCollapsed = false;
+          renderSidebar();
+          renderAll();
+        });
+        body.appendChild(row);
       });
-      body.appendChild(row);
-    });
+    }
 
     blockInner.appendChild(head);
     blockInner.appendChild(body);
     block.appendChild(blockInner);
     refs.industryList.appendChild(block);
   });
+}
+
+function syncSidebarPanelChrome() {
+  const isRelationMode = state.mode === "visual";
+  if (refs.sidebarModeToggle) {
+    refs.sidebarModeToggle.hidden = !isRelationMode;
+    refs.sidebarModeToggle.querySelectorAll(".sidebar-mode-btn").forEach(btn => {
+      const mode = btn.dataset.sidebarMode || "filter";
+      btn.classList.toggle("active", mode === state.sidebarPanelMode);
+      btn.setAttribute("aria-pressed", mode === state.sidebarPanelMode ? "true" : "false");
+    });
+  }
+  if (refs.sidebarPanelTitle) {
+    const titleKey = isRelationMode && state.sidebarPanelMode === "note"
+      ? "explanationPanel"
+      : (isRelationMode ? "industryFilter" : "industryProductFilter");
+    refs.sidebarPanelTitle.textContent = t(titleKey);
+  }
+}
+
+function renderSidebarExplanation() {
+  refs.industryList.innerHTML = "";
+  const note = getLocalizedVisualExplanation(getCurrentVisualExplanation());
+  const wrap = document.createElement("div");
+  wrap.className = "sidebar-explanation";
+  const title = document.createElement("div");
+  title.className = "sidebar-explanation-title";
+  title.textContent = note.title;
+  wrap.appendChild(title);
+  note.paragraphs.forEach((text, index) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    wrap.appendChild(p);
+    if (note.formula && index === (note.formulaAfter ?? 0)) {
+      wrap.appendChild(createFormulaElement(note.formula));
+    }
+  });
+  refs.industryList.appendChild(wrap);
+}
+
+function createFormulaElement(type) {
+  const formula = document.createElement("div");
+  formula.className = "note-formula note-formula-" + type + " note-formula-" + state.lang;
+  const zh = state.lang !== "en";
+  if (type === "phi") {
+    formula.setAttribute("aria-label", "phi equals ad minus bc divided by the square root of (a plus b)(c plus d)(a plus c)(b plus d)");
+    formula.innerHTML = [
+      "<span class=\"formula-left\">φ =</span>",
+      "<span class=\"formula-fraction formula-fraction-wide\">",
+      "<span class=\"formula-numerator\"><i>a</i><i>d</i> − <i>b</i><i>c</i></span>",
+      "<span class=\"formula-denominator\">√<span class=\"formula-radicand\">(<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>)(<i>a</i> + <i>c</i>)(<i>b</i> + <i>d</i>)</span></span>",
+      "</span>"
+    ].join("");
+  } else if (type === "industryFeature") {
+    formula.setAttribute("aria-label", "P feature k equals one given industry j equals n j k over n j");
+    formula.innerHTML = [
+      "<span class=\"formula-left\">P(" + (zh ? "特征" : "feature") + "<sub>k</sub> = 1 | " + (zh ? "行业" : "industry") + "<sub>j</sub>) =</span>",
+      createFormulaFractionHtml("<i>n</i><sub>j,k</sub>", "<i>n</i><sub>j</sub>")
+    ].join("");
+  } else if (type === "featureIndustry") {
+    formula.setAttribute("aria-label", "P industry j given feature k equals one equals n j k over n k");
+    formula.innerHTML = [
+      "<span class=\"formula-left\">P(" + (zh ? "行业" : "industry") + "<sub>j</sub> | " + (zh ? "特征" : "feature") + "<sub>k</sub> = 1) =</span>",
+      createFormulaFractionHtml("<i>n</i><sub>j,k</sub>", "<i>n</i><sub>k</sub>")
+    ].join("");
+  } else if (type === "bayes") {
+    formula.setAttribute("aria-label", "P industry j given feature k equals P feature k given industry j times P industry j over P feature k");
+    formula.innerHTML = [
+      "<span class=\"formula-left\">P(" + (zh ? "行业" : "industry") + "<sub>j</sub> | " + (zh ? "特征" : "feature") + "<sub>k</sub>) =</span>",
+      createFormulaFractionHtml(
+        "P(" + (zh ? "特征" : "feature") + "<sub>k</sub> | " + (zh ? "行业" : "industry") + "<sub>j</sub>) · P(" + (zh ? "行业" : "industry") + "<sub>j</sub>)",
+        "P(" + (zh ? "特征" : "feature") + "<sub>k</sub>)"
+      )
+    ].join("");
+  }
+  return formula;
+}
+
+function createFormulaFractionHtml(numerator, denominator) {
+  return [
+    "<span class=\"formula-fraction\">",
+    "<span class=\"formula-numerator\">" + numerator + "</span>",
+    "<span class=\"formula-denominator\">" + denominator + "</span>",
+    "</span>"
+  ].join("");
+}
+
+function getLocalizedVisualExplanation(note) {
+  if (!note) return { title: t("noExplanation"), paragraphs: [] };
+  return note[state.lang] || note.zh || note.en || { title: t("noExplanation"), paragraphs: [] };
+}
+
+function getCurrentVisualExplanation() {
+  if (state.visualAxisMode === "time") return VISUAL_EXPLANATIONS.time;
+  if (state.visualAxisMode === "feature") return VISUAL_EXPLANATIONS.feature;
+  if (state.visualAxisMode === "industry" && state.visualMetricMode === "tagShare") return VISUAL_EXPLANATIONS.tagShare;
+  if (state.visualAxisMode === "industry" && state.visualMetricMode === "bayesScatter") return VISUAL_EXPLANATIONS.bayesScatter;
+  if (state.visualAxisMode === "industry") return VISUAL_EXPLANATIONS.axisShare;
+  return null;
 }
 
 function setMode(mode) {
@@ -1460,11 +1702,25 @@ function getFilteredAds(options = {}) {
   const includeTags = options.includeTags !== false;
   const hasPair = state.pairsSelected.size > 0;
   const hasTag = state.tagsSelected.size > 0;
+  const relationIndustryFilter = state.mode === "visual" && includePairs && hasPair
+    ? getSelectedIndustriesFromPairs()
+    : null;
   return state.allAds.filter(ad => {
-    const pairOk = !includePairs || !hasPair || state.pairsSelected.has(ad.industry + "|" + ad.product);
+    const pairOk = !includePairs
+      || !hasPair
+      || (relationIndustryFilter ? relationIndustryFilter.has(ad.industry) : state.pairsSelected.has(ad.industry + "|" + ad.product));
     const tagOk = !includeTags || !hasTag || Array.from(state.tagsSelected).every(t => ad.tagList.includes(t));
     return pairOk && tagOk;
   });
+}
+
+function getSelectedIndustriesFromPairs() {
+  const industries = new Set();
+  state.pairsSelected.forEach(key => {
+    const industry = key.split("|")[0];
+    if (industry) industries.add(industry);
+  });
+  return industries;
 }
 
 function updateStats(filtered) {
@@ -1820,6 +2076,18 @@ function renderVisualPanel(filtered) {
   if (!refs.visualHeatmapWrap || !refs.visualAxis) return;
   if (state.mode !== "visual") return;
   normalizeVisualMetricMode();
+  refs.visualHeatmapWrap.classList.remove("feature-correlation-mode");
+  refs.visualHeatmapWrap.classList.remove("bayes-scatter-mode");
+  if (refs.appShell) refs.appShell.classList.remove("feature-correlation-mode");
+  if (refs.appShell) refs.appShell.classList.remove("bayes-scatter-mode");
+  if (state.visualAxisMode === "feature") {
+    renderFeatureCorrelationPanel(filtered);
+    return;
+  }
+  if (state.visualAxisMode === "industry" && state.visualMetricMode === "bayesScatter") {
+    renderBayesScatterPanel(filtered);
+    return;
+  }
   const axisItems = getVisualAxisItems(filtered);
   const availableW = Math.max(320, refs.visualHeatmapWrap.clientWidth || 960);
   const maxCellW = state.visualAxisMode === "industry" ? 140 : 42;
@@ -1876,7 +2144,9 @@ function renderVisualPanel(filtered) {
       cell.className = "visual-cell";
       const metric = getVisualCellMetric(activeAds, tag.code, item, tagTotals, axisTotals);
       cell.style.setProperty("--heat", String(metric.value ? Math.pow(metric.value / maxMetric, 0.58) : 0));
-      const tooltipText = tagLabel(tag.code) + " / " + item.label + " / " + countText(count) + metric.tooltipSuffix;
+      const tooltipText = state.visualAxisMode === "industry"
+        ? countText(count) + " / " + formatProbabilityValue(metric.value)
+        : tagLabel(tag.code) + " / " + item.label + " / " + countText(count) + metric.tooltipSuffix;
       cell.setAttribute("aria-label", tooltipText);
       cell.addEventListener("mouseenter", (event) => showAnalysisTooltip(event, tooltipText));
       cell.addEventListener("mousemove", (event) => showAnalysisTooltip(event, tooltipText));
@@ -1916,6 +2186,9 @@ function renderVisualPanel(filtered) {
 }
 
 function getVisualAxisItems(filtered) {
+  if (state.visualAxisMode === "feature") {
+    return VISUAL_TAGS.map(tag => ({ key: tag.code, label: tagLabel(tag.code), tag, type: "feature" }));
+  }
   if (state.visualAxisMode === "industry") {
     const counts = aggregateBy(filtered, "industry");
     return Array.from(counts.entries())
@@ -1942,14 +2215,214 @@ function getVisualCellMetric(ads, tagCode, item, tagTotals, axisTotals) {
   if (state.visualAxisMode === "industry" && state.visualMetricMode === "axisShare") {
     const axisTotal = axisTotals.get(item.key) || 0;
     const value = axisTotal ? count / axisTotal : 0;
-    return { value, tooltipSuffix: " / " + count + "/" + axisTotal + " = " + Math.round(value * 100) + "% " + getVisualAxisShareLabel() };
+    return { value, tooltipSuffix: " / " + count + "/" + axisTotal + " = " + formatProbabilityValue(value) + " " + getVisualAxisShareLabel() };
   }
   if (state.visualAxisMode === "industry" && state.visualMetricMode === "tagShare") {
     const tagTotal = tagTotals.get(tagCode) || 0;
     const value = tagTotal ? count / tagTotal : 0;
-    return { value, tooltipSuffix: " / " + count + "/" + tagTotal + " = " + Math.round(value * 100) + "% " + getVisualTagShareLabel() };
+    return { value, tooltipSuffix: " / " + count + "/" + tagTotal + " = " + formatProbabilityValue(value) + " " + getVisualTagShareLabel() };
   }
   return { value: count, tooltipSuffix: "" };
+}
+
+function renderFeatureCorrelationPanel(filtered) {
+  const axisItems = getVisualAxisItems(filtered);
+  const availableW = Math.max(320, refs.visualHeatmapWrap.clientWidth || 960);
+  const baseCellW = Math.max(18, Math.min(48, Math.floor((availableW - 150) / Math.max(1, axisItems.length))));
+  const cellW = Math.round(baseCellW * state.visualScale);
+
+  refs.visualHeatmapWrap.style.setProperty("--visual-cell-w", cellW + "px");
+  refs.visualHeatmapWrap.style.setProperty("--issue-count", axisItems.length);
+  refs.visualHeatmapWrap.innerHTML = "";
+  refs.visualHeatmapWrap.classList.add("feature-correlation-mode");
+  if (refs.appShell) refs.appShell.classList.add("feature-correlation-mode");
+  syncVisualAxisControls();
+  syncVisualMetricControls();
+
+  VISUAL_TAGS.forEach(rowTag => {
+    const row = document.createElement("div");
+    row.className = "visual-row visual-feature-row";
+
+    const label = document.createElement("button");
+    label.type = "button";
+    label.className = "visual-row-label";
+    label.innerHTML = "<span>" + escapeHtml(tagLabel(rowTag.code)) + "</span>";
+    label.addEventListener("mouseenter", (event) => showAnalysisTooltip(event, rowTag.code + " / " + tagDescription(rowTag.code)));
+    label.addEventListener("mousemove", (event) => showAnalysisTooltip(event, rowTag.code + " / " + tagDescription(rowTag.code)));
+    label.addEventListener("mouseleave", hideTooltip);
+
+    const cells = document.createElement("div");
+    cells.className = "visual-cells";
+    axisItems.forEach(item => {
+      const phi = calculatePhiCoefficient(filtered, rowTag.code, item.key);
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "visual-cell visual-correlation-cell " + (phi.value >= 0 ? "positive" : "negative");
+      cell.style.setProperty("--heat", String(Math.min(1, Math.abs(phi.value))));
+      const tooltipText = "φ=" + formatPhi(phi.value) + "\n"
+        + "a=" + phi.a + ", b=" + phi.b + ", c=" + phi.c + ", d=" + phi.d;
+      cell.setAttribute("aria-label", tooltipText);
+      cell.addEventListener("mouseenter", (event) => showAnalysisTooltip(event, tooltipText));
+      cell.addEventListener("mousemove", (event) => showAnalysisTooltip(event, tooltipText));
+      cell.addEventListener("mouseleave", hideTooltip);
+      cells.appendChild(cell);
+    });
+
+    row.appendChild(label);
+    row.appendChild(cells);
+    refs.visualHeatmapWrap.appendChild(row);
+  });
+
+  renderVisualAxis(axisItems, cellW);
+  syncVisualAxisScroll();
+}
+
+function renderBayesScatterPanel(filtered) {
+  const points = getBayesScatterPoints(getFilteredAds({ includePairs: false }), filtered);
+  const wrapW = Math.max(640, refs.visualHeatmapWrap.clientWidth || 960);
+  const wrapH = Math.max(420, refs.visualHeatmapWrap.clientHeight || 520);
+  const margin = { top: 26, right: 34, bottom: 58, left: 72 };
+  const plotW = Math.max(1, wrapW - margin.left - margin.right);
+  const plotH = Math.max(1, wrapH - margin.top - margin.bottom);
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("class", "bayes-scatter-svg");
+  svg.setAttribute("viewBox", "0 0 " + wrapW + " " + wrapH);
+  svg.setAttribute("width", String(wrapW));
+  svg.setAttribute("height", String(wrapH));
+
+  refs.visualHeatmapWrap.innerHTML = "";
+  refs.visualHeatmapWrap.classList.add("bayes-scatter-mode");
+  if (refs.appShell) refs.appShell.classList.add("bayes-scatter-mode");
+  refs.visualAxis.innerHTML = "";
+  syncVisualAxisControls();
+  syncVisualMetricControls();
+
+  const line = makeSvgEl("line", {
+    x1: margin.left,
+    y1: margin.top + plotH,
+    x2: margin.left + plotW,
+    y2: margin.top,
+    class: "bayes-reference-line"
+  });
+  svg.appendChild(line);
+
+  const xAxis = makeSvgEl("line", { x1: margin.left, y1: margin.top + plotH, x2: margin.left + plotW, y2: margin.top + plotH, class: "bayes-axis-line" });
+  const yAxis = makeSvgEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: margin.top + plotH, class: "bayes-axis-line" });
+  svg.appendChild(xAxis);
+  svg.appendChild(yAxis);
+
+  [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(value => {
+    const x = margin.left + value * plotW;
+    const y = margin.top + plotH - value * plotH;
+    svg.appendChild(makeSvgEl("line", { x1: x, y1: margin.top, x2: x, y2: margin.top + plotH, class: "bayes-grid-line" }));
+    svg.appendChild(makeSvgEl("line", { x1: margin.left, y1: y, x2: margin.left + plotW, y2: y, class: "bayes-grid-line" }));
+    svg.appendChild(makeSvgText(x, margin.top + plotH + 20, value.toFixed(1), "bayes-axis-tick", "middle"));
+    svg.appendChild(makeSvgText(margin.left - 12, y + 3, value.toFixed(1), "bayes-axis-tick", "end"));
+  });
+
+  const xAxisTitle = state.lang === "en" ? "P(Feature | Industry)" : "P(特征 | 行业)";
+  const yAxisTitle = state.lang === "en" ? "P(Industry | Feature)" : "P(行业 | 特征)";
+  svg.appendChild(makeSvgText(margin.left + plotW / 2, wrapH - 18, xAxisTitle, "bayes-axis-title", "middle"));
+  const yTitle = makeSvgText(18, margin.top + plotH / 2, yAxisTitle, "bayes-axis-title", "middle");
+  yTitle.setAttribute("transform", "rotate(-90 18 " + (margin.top + plotH / 2) + ")");
+  svg.appendChild(yTitle);
+
+  const singleIndustryMode = new Set(points.map(point => point.industry)).size === 1;
+  points.forEach(point => {
+    const x = margin.left + point.x * plotW;
+    const y = margin.top + plotH - point.y * plotH;
+    const circle = makeSvgEl("circle", {
+      cx: x,
+      cy: y,
+      r: 4.5,
+      fill: point.color,
+      class: "bayes-point"
+    });
+    const tooltipText = (singleIndustryMode ? "" : tagLabel(point.tagCode) + " / ")
+      + "(" + formatProbabilityValue(point.x) + ", " + formatProbabilityValue(point.y) + ")";
+    circle.addEventListener("mouseenter", (event) => showAnalysisTooltip(event, tooltipText));
+    circle.addEventListener("mousemove", (event) => showAnalysisTooltip(event, tooltipText));
+    circle.addEventListener("mouseleave", hideTooltip);
+    svg.appendChild(circle);
+    if (singleIndustryMode) {
+      const label = makeSvgText(x, Math.max(12, y - 8), tagLabel(point.tagCode), "bayes-point-label", "middle");
+      svg.appendChild(label);
+    }
+  });
+
+  refs.visualHeatmapWrap.appendChild(svg);
+}
+
+function getBayesScatterPoints(baseAds, visibleAds) {
+  const industries = getVisualAxisItems(visibleAds);
+  const industryTotals = new Map(industries.map(item => [
+    item.key,
+    baseAds.filter(ad => ad.industry === item.key).length
+  ]));
+  const tagTotals = new Map(VISUAL_TAGS.map(tag => [
+    tag.code,
+    baseAds.filter(ad => ad.tagList.includes(tag.code)).length
+  ]));
+  const points = [];
+  industries.forEach(item => {
+    VISUAL_TAGS.forEach(tag => {
+      const count = baseAds.filter(ad => ad.industry === item.key && ad.tagList.includes(tag.code)).length;
+      if (!count) return;
+      const industryTotal = industryTotals.get(item.key) || 0;
+      const tagTotal = tagTotals.get(tag.code) || 0;
+      points.push({
+        industry: item.key,
+        tagCode: tag.code,
+        count,
+        x: industryTotal ? count / industryTotal : 0,
+        y: tagTotal ? count / tagTotal : 0,
+        color: INDUSTRY_COLORS[item.key] || INDUSTRY_COLORS["其他"]
+      });
+    });
+  });
+  return points;
+}
+
+function makeSvgEl(tagName, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tagName);
+  Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, String(value)));
+  return el;
+}
+
+function makeSvgText(x, y, text, className, anchor) {
+  const el = makeSvgEl("text", { x, y, class: className, "text-anchor": anchor });
+  el.textContent = text;
+  return el;
+}
+
+function calculatePhiCoefficient(ads, xCode, yCode) {
+  let a = 0;
+  let b = 0;
+  let c = 0;
+  let d = 0;
+  ads.forEach(ad => {
+    const x = ad.tagList.includes(xCode);
+    const y = ad.tagList.includes(yCode);
+    if (x && y) a += 1;
+    else if (x && !y) b += 1;
+    else if (!x && y) c += 1;
+    else d += 1;
+  });
+  if (xCode === yCode && ads.length > 0) return { value: 1, a, b, c, d };
+  const denom = Math.sqrt((a + b) * (c + d) * (a + c) * (b + d));
+  const value = denom ? ((a * d) - (b * c)) / denom : 0;
+  return { value, a, b, c, d };
+}
+
+function formatPhi(value) {
+  if (!Number.isFinite(value)) return "0.00";
+  return (Math.round(value * 100) / 100).toFixed(2);
+}
+
+function formatProbabilityValue(value) {
+  if (!Number.isFinite(value)) return "0";
+  return value.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
 }
 
 function getVisualMetricLabel() {
@@ -1966,6 +2439,7 @@ function syncVisualMetricControls() {
     btn.classList.toggle("active", metric === state.visualMetricMode);
     if (metric === "axisShare") btn.textContent = getVisualAxisShareButtonLabel();
     if (metric === "tagShare") btn.textContent = getVisualTagShareButtonLabel();
+    if (metric === "bayesScatter") btn.textContent = t("bayesScatter");
   });
 }
 
@@ -1979,11 +2453,11 @@ function syncVisualAxisControls() {
 }
 
 function normalizeVisualMetricMode() {
-  if (state.visualAxisMode === "time") {
+  if (state.visualAxisMode === "time" || state.visualAxisMode === "feature") {
     state.visualMetricMode = "count";
     return;
   }
-  if (state.visualMetricMode !== "axisShare" && state.visualMetricMode !== "tagShare") {
+  if (state.visualMetricMode !== "axisShare" && state.visualMetricMode !== "tagShare" && state.visualMetricMode !== "bayesScatter") {
     state.visualMetricMode = "axisShare";
   }
 }
@@ -2024,6 +2498,15 @@ function renderVisualAxis(axisItems, cellW) {
   let lastYearX = -9999;
   axisItems.forEach((item, idx) => {
     const x = idx * step;
+    if (state.visualAxisMode === "feature") {
+      const tick = document.createElement("div");
+      tick.className = "visual-axis-year visual-axis-feature";
+      tick.style.left = (x + cellW / 2) + "px";
+      tick.textContent = item.label;
+      tick.title = item.key + " / " + item.label;
+      content.appendChild(tick);
+      return;
+    }
     if (state.visualAxisMode === "industry") {
       const tick = document.createElement("div");
       tick.className = "visual-axis-year visual-axis-industry";
@@ -2070,10 +2553,10 @@ function renderVisualAxis(axisItems, cellW) {
 
 function getVisualStepPx(scale) {
   const availableW = Math.max(320, refs.visualHeatmapWrap ? refs.visualHeatmapWrap.clientWidth : 960);
-  const itemCount = state.visualAxisMode === "industry"
+  const itemCount = state.visualAxisMode === "industry" || state.visualAxisMode === "feature"
     ? Math.max(1, getVisualAxisItems(getFilteredAds()).length)
     : Math.max(1, state.issues.length);
-  const maxCellW = state.visualAxisMode === "industry" ? 140 : 42;
+  const maxCellW = state.visualAxisMode === "industry" ? 140 : (state.visualAxisMode === "feature" ? 48 : 42);
   const baseCellW = Math.max(5, Math.min(maxCellW, Math.floor((availableW - 150) / itemCount)));
   return Math.round(baseCellW * scale) + 1;
 }

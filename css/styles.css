@@ -612,6 +612,19 @@ body {
   grid-row: 1 / span 3;
 }
 
+.feature-correlation-mode .visual-row {
+  grid-template-rows: 18px;
+}
+
+.feature-correlation-mode .visual-row-label {
+  grid-row: 1;
+  cursor: default;
+}
+
+.feature-correlation-mode .visual-cells {
+  grid-row: 1;
+}
+
 .visual-feature-note {
   grid-column: 2;
   grid-row: 1;
@@ -686,6 +699,28 @@ body {
   box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.75);
 }
 
+.visual-correlation-cell.positive {
+  background: rgba(
+    calc(44 + var(--heat) * 174),
+    calc(39 + var(--heat) * 151),
+    calc(31 + var(--heat) * 86),
+    1
+  );
+}
+
+.visual-correlation-cell.negative {
+  background: rgba(
+    calc(44 + var(--heat) * 174),
+    calc(39 + var(--heat) * 151),
+    calc(31 + var(--heat) * 86),
+    1
+  );
+}
+
+.visual-correlation-cell[aria-label*="φ=1.00"] {
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.45);
+}
+
 .visual-ad-strip {
   grid-column: 2;
   grid-row: 2;
@@ -722,6 +757,77 @@ body {
   display: block;
   cursor: pointer;
   border-bottom: 1px solid rgba(243, 239, 230, 0.2);
+}
+
+.bayes-scatter-mode {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+}
+
+.bayes-scatter-mode::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.bayes-scatter-svg {
+  display: block;
+  min-width: 640px;
+  min-height: 420px;
+}
+
+.bayes-grid-line {
+  stroke: rgba(95, 88, 77, 0.26);
+  stroke-width: 1;
+}
+
+.bayes-axis-line {
+  stroke: rgba(182, 162, 122, 0.82);
+  stroke-width: 1.2;
+}
+
+.bayes-reference-line {
+  stroke: rgba(243, 239, 230, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 5 5;
+}
+
+.bayes-point {
+  stroke: rgba(243, 239, 230, 0.52);
+  stroke-width: 0.8;
+  opacity: 0.84;
+  cursor: pointer;
+}
+
+.bayes-point:hover {
+  opacity: 1;
+  stroke: #f3efe6;
+  stroke-width: 1.4;
+}
+
+.bayes-axis-tick,
+.bayes-axis-title {
+  fill: #a69c89;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.bayes-axis-title {
+  fill: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bayes-point-label {
+  fill: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .visual-axis {
@@ -841,6 +947,22 @@ body {
   text-overflow: ellipsis;
 }
 
+.visual-axis-feature {
+  top: 10px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  width: var(--visual-cell-w);
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.12;
+  overflow: hidden;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
 .visual-legend {
   position: absolute;
   right: 28px;
@@ -859,6 +981,44 @@ body {
   height: 10px;
   border: 1px solid rgba(95, 88, 77, 0.75);
   background: linear-gradient(90deg, rgb(44, 39, 31), rgb(94, 79, 49), rgb(154, 128, 76), rgb(218, 190, 117));
+}
+
+.app-shell.feature-correlation-mode .visual-legend-scale {
+  background: linear-gradient(90deg, rgb(44, 39, 31), rgb(94, 79, 49), rgb(154, 128, 76), rgb(218, 190, 117));
+}
+
+.app-shell.feature-correlation-mode .visual-heatmap-wrap {
+  bottom: 98px;
+}
+
+.app-shell.feature-correlation-mode .visual-controls-row {
+  bottom: 62px;
+}
+
+.app-shell.feature-correlation-mode .visual-axis {
+  height: 58px;
+}
+
+.app-shell.feature-correlation-mode .visual-legend {
+  bottom: 70px;
+}
+
+.app-shell.bayes-scatter-mode .visual-heatmap-wrap {
+  bottom: 68px;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.app-shell.bayes-scatter-mode .visual-heatmap-wrap::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.app-shell.bayes-scatter-mode .visual-axis,
+.app-shell.bayes-scatter-mode .visual-legend {
+  display: none;
 }
 
 .app-shell.analysis-open .timeline-axis-overlay {
@@ -1290,7 +1450,7 @@ body {
 }
 
 .panel.industry-panel .panel-title {
-  margin-bottom: 12px;
+  margin-bottom: 0;
   padding: 0 2px;
 }
 
@@ -1302,6 +1462,157 @@ body {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.8px;
+}
+
+.sidebar-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.sidebar-mode-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 3px;
+  border: 1px solid rgba(95, 88, 77, 0.82);
+  background: #171512;
+}
+
+.sidebar-mode-toggle[hidden] {
+  display: none !important;
+}
+
+.sidebar-mode-btn {
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sidebar-mode-btn:hover,
+.sidebar-mode-btn.active {
+  background: #b6a27a;
+  color: #141210;
+}
+
+.sidebar-explanation {
+  padding: 12px 2px 4px;
+  color: #c9c0ad;
+  font-family: var(--font-mono);
+}
+
+.sidebar-explanation-title {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.sidebar-explanation p {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+.note-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 8px 0 14px;
+  color: #e3d38f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.1;
+  max-width: 100%;
+}
+
+.note-formula-industryFeature,
+.note-formula-featureIndustry {
+  gap: 5px;
+  font-size: 15px;
+}
+
+.note-formula-en.note-formula-industryFeature,
+.note-formula-en.note-formula-featureIndustry {
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.note-formula-phi {
+  transform: scale(0.9);
+  transform-origin: center;
+}
+
+.note-formula-bayes {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.note-formula-en.note-formula-bayes {
+  font-size: 10px;
+}
+
+.formula-left {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.formula-fraction {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.formula-fraction-wide {
+  transform: scale(0.96);
+  transform-origin: center;
+}
+
+.formula-numerator,
+.formula-denominator {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.formula-numerator {
+  border-bottom: 1px solid currentColor;
+  padding: 0 8px 5px;
+}
+
+.formula-denominator {
+  padding-top: 5px;
+  font-size: 0.88em;
+}
+
+.formula-radicand {
+  text-decoration: overline;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+}
+
+.note-formula-bayes .formula-left {
+  width: 100%;
+  text-align: center;
+}
+
+.note-formula-bayes .formula-fraction {
+  font-size: 0.95em;
+}
+
+.note-formula-en.note-formula-bayes .formula-fraction {
+  font-size: 0.9em;
 }
 
 .stats {
@@ -2789,7 +3100,7 @@ body {
 .panel.stats-panel .panel-title,
 .panel.industry-panel .panel-title {
   padding: 0;
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 .stats {
@@ -3083,6 +3394,7 @@ body {
 .tooltip {
   font-size: 11px;
   line-height: 1.35;
+  white-space: pre-line;
 }
 
 .tooltip,
