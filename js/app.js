@@ -29,11 +29,11 @@ const UI_TEXT = {
     timeAxis: "特征x时间轴",
     industryAxis: "特征x行业轴",
     featureAxis: "特征x特征轴",
-    axisShare: "行业→特征",
-    tagShare: "特征→行业",
+    axisShare: "行业内部占比",
+    tagShare: "特征归属占比",
     bayesScatter: "散点图",
-    axisShareLong: "行业→特征 P(特征|行业)",
-    tagShareLong: "特征→行业 P(行业|特征)",
+    axisShareLong: "行业内部占比 P(特征|行业)",
+    tagShareLong: "特征归属占比 P(行业|特征)",
     less: "少",
     more: "多",
     industryProductFilter: "行业 / 产品筛选",
@@ -94,11 +94,11 @@ const UI_TEXT = {
     timeAxis: "Feature x Timeline Axis",
     industryAxis: "Feature x Industry Axis",
     featureAxis: "Feature x Feature Axis",
-    axisShare: "Industry→Feature",
-    tagShare: "Feature→Industry",
+    axisShare: "Within-industry Share",
+    tagShare: "Feature Attribution Share",
     bayesScatter: "Scatter Plot",
-    axisShareLong: "Industry→Feature P(feature|industry)",
-    tagShareLong: "Feature→Industry P(industry|feature)",
+    axisShareLong: "Within-industry Share P(feature|industry)",
+    tagShareLong: "Feature Attribution Share P(industry|feature)",
     less: "Low",
     more: "High",
     industryProductFilter: "Industry / Product Filter",
@@ -480,11 +480,11 @@ const VISUAL_EXPLANATIONS = {
   },
   axisShare: {
     zh: {
-      title: "行业→特征占比图",
+      title: "行业内部占比热力图",
       paragraphs: [
-        "为考察《机联会刊》广告中各行业与特征之间的双向关系，本研究绘制行业→特征占比图（P(特征|行业)）与特征→行业占比图（P(行业|特征)）。两种热力图从不同视角揭示行业与特征之间的关联强度，具有互补性。",
+        "为考察《机联会刊》广告中各行业与特征之间的双向关系，本研究绘制行业内部占比热力图（P(特征|行业)）与特征归属占比热力图（P(行业|特征)）。两种热力图从不同视角揭示行业与特征之间的关联强度，具有互补性。",
         "该类热力图回答的问题是：给定某个行业，其特征出现的概率是多少？即行业内特征的使用频率。其计算公式为：",
-        "其中，n_j,k表示行业j中特征k取值为1的广告数量，n_j表示行业j的广告总数。该比值反映了不同行业在广告设计中对不同特征的偏好程度。"
+        "其中，nⱼ,ₖ表示行业j中特征k取值为1的广告数量，nⱼ表示行业j的广告总数。该比值反映了不同行业在广告设计中对不同特征的偏好程度。"
       ],
       formula: "industryFeature",
       formulaAfter: 1
@@ -494,7 +494,7 @@ const VISUAL_EXPLANATIONS = {
       paragraphs: [
         "To examine the two-way relationship between industries and features, this study uses both Industry to Feature (P(feature|industry)) and Feature to Industry (P(industry|feature)) heatmaps. The two views reveal association strength from complementary perspectives.",
         "This heatmap asks: given an industry, how often does each feature appear? In other words, it shows the within-industry usage rate of each feature. It is calculated as:",
-        "Here, n_j,k is the number of advertisements in industry j where feature k is present, and n_j is the total number of advertisements in industry j. The ratio indicates how strongly different industries prefer different advertising features."
+        "Here, nⱼ,ₖ is the number of advertisements in industry j where feature k is present, and nⱼ is the total number of advertisements in industry j. The ratio indicates how strongly different industries prefer different advertising features."
       ],
       formula: "industryFeature",
       formulaAfter: 1
@@ -502,11 +502,11 @@ const VISUAL_EXPLANATIONS = {
   },
   tagShare: {
     zh: {
-      title: "特征→行业占比图",
+      title: "特征归属占比热力图",
       paragraphs: [
-        "为考察《机联会刊》广告中各行业与特征之间的双向关系，本研究绘制行业→特征占比图（P(特征|行业)）与特征→行业占比图（P(行业|特征)）。两种热力图从不同视角揭示行业与特征之间的关联强度，具有互补性。",
+        "为考察《机联会刊》广告中各行业与特征之间的双向关系，本研究绘制行业内部占比热力图（P(特征|行业)）与特征归属占比热力图（P(行业|特征)）。两种热力图从不同视角揭示行业与特征之间的关联强度，具有互补性。",
         "该类热力图回答的问题是：给定某个特征被使用，其属于各行业的概率是多少？即特征的行业归属分布。其计算公式为：",
-        "其中，n_j,k含义同上，n_k表示特征k取值为1的广告总数。该比值反映某一特征在多大程度上属于某个行业，受行业自身规模及其对特征偏好程度的共同影响。"
+        "其中，nⱼ,ₖ含义同上，nₖ表示特征k取值为1的广告总数。该比值反映某一特征在多大程度上属于某个行业，受行业自身规模及其对特征偏好程度的共同影响。"
       ],
       formula: "featureIndustry",
       formulaAfter: 1
@@ -516,7 +516,7 @@ const VISUAL_EXPLANATIONS = {
       paragraphs: [
         "To examine the two-way relationship between industries and features, this study uses both Industry to Feature (P(feature|industry)) and Feature to Industry (P(industry|feature)) heatmaps. The two views reveal association strength from complementary perspectives.",
         "This heatmap asks: given that a feature appears, how likely is it to belong to each industry? It shows the industry distribution of each feature. It is calculated as:",
-        "Here, n_j,k has the same meaning as above, and n_k is the total number of advertisements where feature k is present. The ratio indicates how much a feature belongs to a given industry, shaped by both industry scale and feature preference."
+        "Here, nⱼ,ₖ has the same meaning as above, and nₖ is the total number of advertisements where feature k is present. The ratio indicates how much a feature belongs to a given industry, shaped by both industry scale and feature preference."
       ],
       formula: "featureIndustry",
       formulaAfter: 1
@@ -527,7 +527,7 @@ const VISUAL_EXPLANATIONS = {
       title: "行业↔特征双向占比的贝叶斯关联分析",
       paragraphs: [
         "两种占比在数学上通过贝叶斯公式相联系：",
-        "其中，P(行业_j)=n_j/n为行业的先验概率，P(特征_k)=n_k/n为特征的总体出现概率。该公式表明，特征归属占比受行业内部偏好与行业规模共同影响。因此，在解读热力图时，不能仅凭P(特征|行业)的高低直接推断特征的行业归属，而应结合P(行业|特征)进行交叉验证。",
+        "其中，P(行业ⱼ)=nⱼ/n为行业的先验概率，P(特征ₖ)=nₖ/n为特征的总体出现概率。该公式表明，特征归属占比受行业内部偏好与行业规模共同影响。因此，在解读热力图时，不能仅凭P(特征|行业)的高低直接推断特征的行业归属，而应结合P(行业|特征)进行交叉验证。",
         "散点图以P(特征|行业)为横轴、P(行业|特征)为纵轴，每个点代表一个“行业-特征”组合，并添加y=x参考线。位于参考线上方的点（Y>X）表明该特征相对专属于该行业；位于参考线下方的点（X>Y）则表明该行业偏爱此特征，但此特征也被其他行业广泛使用。"
       ],
       formula: "bayes",
@@ -537,7 +537,7 @@ const VISUAL_EXPLANATIONS = {
       title: "Bayesian Link Between Industry and Feature Shares",
       paragraphs: [
         "The two share measures are mathematically connected through Bayes' rule:",
-        "Here, P(industry_j)=n_j/n is the prior probability of the industry, and P(feature_k)=n_k/n is the overall occurrence probability of the feature. This means that feature attribution is shaped by both within-industry preference and industry scale. Therefore, P(feature|industry) alone should not be used to infer feature ownership; it should be cross-checked with P(industry|feature).",
+        "Here, P(industryⱼ)=nⱼ/n is the prior probability of the industry, and P(featureₖ)=nₖ/n is the overall occurrence probability of the feature. This means that feature attribution is shaped by both within-industry preference and industry scale. Therefore, P(feature|industry) alone should not be used to infer feature ownership; it should be cross-checked with P(industry|feature).",
         "The scatter plot uses P(feature|industry) as the x-axis and P(industry|feature) as the y-axis. Each point represents an industry-feature pair, with a y=x reference line. Points above the line suggest that a feature is relatively specific to an industry, while points below the line suggest that an industry favors the feature but the feature is also widely used elsewhere."
       ],
       formula: "bayes",
@@ -643,6 +643,7 @@ const refs = {
   visualView: document.getElementById("visualView"),
   visualHeatmapWrap: document.getElementById("visualHeatmapWrap"),
   visualAxis: document.getElementById("visualAxis"),
+  visualLegend: document.getElementById("visualLegend"),
   visualAxisToggle: document.getElementById("visualAxisToggle"),
   visualMetricControls: document.getElementById("visualMetricControls"),
   timelineStage: document.getElementById("timelineStage"),
@@ -2081,13 +2082,16 @@ function renderVisualPanel(filtered) {
   if (refs.appShell) refs.appShell.classList.remove("feature-correlation-mode");
   if (refs.appShell) refs.appShell.classList.remove("bayes-scatter-mode");
   if (state.visualAxisMode === "feature") {
+    renderVisualLegend();
     renderFeatureCorrelationPanel(filtered);
     return;
   }
   if (state.visualAxisMode === "industry" && state.visualMetricMode === "bayesScatter") {
+    renderVisualLegend();
     renderBayesScatterPanel(filtered);
     return;
   }
+  renderVisualLegend();
   const axisItems = getVisualAxisItems(filtered);
   const availableW = Math.max(320, refs.visualHeatmapWrap.clientWidth || 960);
   const maxCellW = state.visualAxisMode === "industry" ? 140 : 42;
@@ -2185,6 +2189,18 @@ function renderVisualPanel(filtered) {
   syncVisualAxisScroll();
 }
 
+function renderVisualLegend() {
+  if (!refs.visualLegend) return;
+  const ticks = state.visualAxisMode === "feature"
+    ? ["-1", "-0.75", "-0.5", "-0.25", "0", "0.25", "0.5", "0.75", "1"]
+    : ["0", "0.25", "0.5", "0.75", "1"];
+  refs.visualLegend.style.setProperty("--legend-tick-count", ticks.length);
+  refs.visualLegend.innerHTML = [
+    "<div class=\"visual-legend-ticks\">" + ticks.map(value => "<span>" + value + "</span>").join("") + "</div>",
+    "<div class=\"visual-legend-scale\"></div>"
+  ].join("");
+}
+
 function getVisualAxisItems(filtered) {
   if (state.visualAxisMode === "feature") {
     return VISUAL_TAGS.map(tag => ({ key: tag.code, label: tagLabel(tag.code), tag, type: "feature" }));
@@ -2247,8 +2263,8 @@ function renderFeatureCorrelationPanel(filtered) {
     label.type = "button";
     label.className = "visual-row-label";
     label.innerHTML = "<span>" + escapeHtml(tagLabel(rowTag.code)) + "</span>";
-    label.addEventListener("mouseenter", (event) => showAnalysisTooltip(event, rowTag.code + " / " + tagDescription(rowTag.code)));
-    label.addEventListener("mousemove", (event) => showAnalysisTooltip(event, rowTag.code + " / " + tagDescription(rowTag.code)));
+    label.addEventListener("mouseenter", (event) => showAnalysisTooltip(event, tagDescription(rowTag.code)));
+    label.addEventListener("mousemove", (event) => showAnalysisTooltip(event, tagDescription(rowTag.code)));
     label.addEventListener("mouseleave", hideTooltip);
 
     const cells = document.createElement("div");

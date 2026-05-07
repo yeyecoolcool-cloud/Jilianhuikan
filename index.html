@@ -56,16 +56,16 @@
                 <button class="visual-axis-btn" type="button" data-axis="feature" data-i18n="featureAxis">特征x特征轴</button>
               </div>
               <div class="visual-metric-controls" id="visualMetricControls">
-                <button class="visual-metric-btn active" type="button" data-metric="axisShare">行业→特征</button>
-                <button class="visual-metric-btn" type="button" data-metric="tagShare">特征→行业</button>
+                <button class="visual-metric-btn active" type="button" data-metric="axisShare">行业内部占比</button>
+                <button class="visual-metric-btn" type="button" data-metric="tagShare">特征归属占比</button>
                 <button class="visual-metric-btn" type="button" data-metric="bayesScatter" data-i18n="bayesScatter">散点图</button>
               </div>
             </div>
             <div class="visual-axis" id="visualAxis"></div>
-            <div class="visual-legend">
-              <span data-i18n="less">少</span>
+            <div class="visual-legend" id="visualLegend">
+              <span class="visual-legend-min">0</span>
               <div class="visual-legend-scale"></div>
-              <span data-i18n="more">多</span>
+              <span class="visual-legend-max">1</span>
             </div>
           </div>
         </div>

@@ -617,7 +617,12 @@ body {
 }
 
 .feature-correlation-mode .visual-row-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
   grid-row: 1;
+  width: 128px;
+  background: var(--bg);
   cursor: default;
 }
 
@@ -967,17 +972,39 @@ body {
   position: absolute;
   right: 28px;
   bottom: 70px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  display: grid;
+  grid-template-rows: auto 10px;
+  gap: 4px;
+  width: 136px;
   color: #968d7d;
   font-family: var(--font-mono);
   font-size: 10px;
   z-index: 5;
 }
 
+.visual-legend-ticks {
+  display: grid;
+  grid-template-columns: repeat(var(--legend-tick-count, 5), 1fr);
+  align-items: end;
+  color: var(--gold);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.visual-legend-ticks span {
+  text-align: center;
+}
+
+.visual-legend-ticks span:first-child {
+  text-align: left;
+}
+
+.visual-legend-ticks span:last-child {
+  text-align: right;
+}
+
 .visual-legend-scale {
-  width: 80px;
+  width: 100%;
   height: 10px;
   border: 1px solid rgba(95, 88, 77, 0.75);
   background: linear-gradient(90deg, rgb(44, 39, 31), rgb(94, 79, 49), rgb(154, 128, 76), rgb(218, 190, 117));
