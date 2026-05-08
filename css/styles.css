@@ -982,6 +982,32 @@ body {
   z-index: 5;
 }
 
+.visual-legend-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+}
+
+.visual-legend-time .visual-legend-scale {
+  width: 80px;
+}
+
+.visual-legend-feature {
+  width: 236px;
+}
+
+.visual-legend-ratio {
+  width: 136px;
+}
+
+.visual-legend-end {
+  color: #968d7d;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .visual-legend-ticks {
   display: grid;
   grid-template-columns: repeat(var(--legend-tick-count, 5), 1fr);
@@ -989,6 +1015,10 @@ body {
   color: var(--gold);
   font-size: 9px;
   line-height: 1;
+}
+
+.visual-legend-feature .visual-legend-ticks {
+  font-size: 8px;
 }
 
 .visual-legend-ticks span {

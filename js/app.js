@@ -2191,6 +2191,18 @@ function renderVisualPanel(filtered) {
 
 function renderVisualLegend() {
   if (!refs.visualLegend) return;
+  refs.visualLegend.classList.toggle("visual-legend-time", state.visualAxisMode === "time");
+  refs.visualLegend.classList.toggle("visual-legend-feature", state.visualAxisMode === "feature");
+  refs.visualLegend.classList.toggle("visual-legend-ratio", state.visualAxisMode === "industry");
+  if (state.visualAxisMode === "time") {
+    refs.visualLegend.style.setProperty("--legend-tick-count", 0);
+    refs.visualLegend.innerHTML = [
+      "<span class=\"visual-legend-end\">" + t("less") + "</span>",
+      "<div class=\"visual-legend-scale\"></div>",
+      "<span class=\"visual-legend-end\">" + t("more") + "</span>"
+    ].join("");
+    return;
+  }
   const ticks = state.visualAxisMode === "feature"
     ? ["-1", "-0.75", "-0.5", "-0.25", "0", "0.25", "0.5", "0.75", "1"]
     : ["0", "0.25", "0.5", "0.75", "1"];
@@ -2466,6 +2478,7 @@ function syncVisualAxisControls() {
     const axis = btn.dataset.axis || "time";
     btn.classList.toggle("active", axis === state.visualAxisMode);
   });
+  renderVisualLegend();
 }
 
 function normalizeVisualMetricMode() {
