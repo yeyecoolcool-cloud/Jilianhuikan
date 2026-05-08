@@ -1,7 +1,7 @@
 const TAG_DEFS = [
   { code: "Aa1", label: "手写书法" }, { code: "Aa2", label: "宋体" }, { code: "Aa3", label: "无衬线" }, { code: "Aa4", label: "美术/装饰" },
   { code: "Ab1", label: "竖排" }, { code: "Ab2", label: "横排" }, { code: "Ab3", label: "混合" },
-  { code: "Ac1", label: "写实" }, { code: "Ac2", label: "变形" }, { code: "Ad1", label: "绘图" }, { code: "Ad2", label: "摄影" },
+  { code: "Ac1", label: "写实" }, { code: "Ac2", label: "创意形态" }, { code: "Ad1", label: "绘图" }, { code: "Ad2", label: "摄影" },
   { code: "Ba1", label: "传统女性" }, { code: "Ba2", label: "新女性" }, { code: "Bb1", label: "传统男性" }, { code: "Bb2", label: "新男性" },
   { code: "Ca1", label: "科学词" }, { code: "Ca2", label: "科学依据" }, { code: "Cb1", label: "品牌名称" }, { code: "Cb2", label: "商标图形" }, { code: "Cb3", label: "注册商标" }, { code: "Cb4", label: "新创/谐音" },
   { code: "Da", label: "场景" }, { code: "Db", label: "语言" }, { code: "Dc", label: "地理" },
@@ -152,7 +152,7 @@ const UI_TEXT = {
 const TAG_LABELS_EN = {
   Aa1: "Calligraphy", Aa2: "Song Typeface", Aa3: "Sans Serif", Aa4: "Decorative Type",
   Ab1: "Vertical Text", Ab2: "Horizontal Text", Ab3: "Mixed Layout",
-  Ac1: "Realistic", Ac2: "Stylized", Ad1: "Illustration", Ad2: "Photography",
+  Ac1: "Realistic", Ac2: "Creative Form", Ad1: "Illustration", Ad2: "Photography",
   Ba1: "Traditional Female", Ba2: "New Woman", Bb1: "Traditional Male", Bb2: "New Man",
   Ca1: "Scientific Terms", Ca2: "Scientific Evidence", Cb1: "Brand Name", Cb2: "Trademark Symbol", Cb3: "Registered Mark", Cb4: "Neologism / Pun",
   Da: "Scene", Db: "Language", Dc: "Geography",
